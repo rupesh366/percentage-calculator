@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Percentage Calculator</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background:
+                radial-gradient(circle at 15% 20%,
+                #123f82 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%,
+                #242078 0%, transparent 35%),
+                linear-gradient(135deg,
+                #050b19, #0b1530, #080b20);
+
+            overflow: hidden;
+        }
+
+        /* Background glowing effects */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            animation: glow 6s infinite alternate;
+        }
+
+        body::before {
+            background: #007bff;
+            top: -70px;
+            left: -70px;
+        }
+
+        body::after {
+            background: #703cff;
+            bottom: -70px;
+            right: -70px;
+        }
+
+        @keyframes glow {
+            from {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 0.8;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Calculator card */
+
+        .container {
+            width: 100%;
+            max-width: 380px;
+            padding: 40px 30px;
+            text-align: center;
+
+            background: rgba(12, 25, 55, 0.85);
+
+            border: 1px solid #168bff;
+            border-radius: 22px;
+
+            box-shadow:
+                0 0 15px rgba(0, 140, 255, 0.4),
+                0 0 40px rgba(0, 100, 255, 0.2),
+                inset 0 0 15px rgba(0, 140, 255, 0.08);
+
+            backdrop-filter: blur(15px);
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo */
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 22px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 20px;
+
+            background: linear-gradient(
+                135deg, #00aaff, #573bff
+            );
+
+            color: white;
+            font-size: 43px;
+            font-weight: bold;
+
+            box-shadow: 0 0 25px #007bff;
+        }
+
+        h1 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #9fb7dc;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Input fields */
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+
+            background: rgba(255,255,255,0.06);
+
+            border: 1px solid #294b79;
+            border-radius: 10px;
+
+            color: white;
+            font-size: 16px;
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #91a8cb;
+        }
+
+        input:focus {
+            border-color: #00aaff;
+            box-shadow: 0 0 12px rgba(0,170,255,0.5);
+        }
+
+        /* Buttons */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(
+                90deg, #007bff, #3857ff
+            );
+
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px #007bff;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .reset {
+            background: transparent;
+            border: 1px solid #ff4560;
+            color: #ff6379;
+        }
+
+        .reset:hover {
+            background: #ff4560;
+            color: white;
+            box-shadow: 0 0 15px #ff4560;
+        }
+
+        /* Result */
+
+        .result-box {
+            margin-top: 20px;
+            padding: 18px;
+
+            background: rgba(0, 170, 255, 0.08);
+            border: 1px solid #1767a8;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #42e6b1;
+            font-size: 23px;
+            word-wrap: break-word;
+        }
+
+        .formula {
+            color: #829cbe;
+            font-size: 12px;
+            margin-top: 12px;
+            margin-bottom: 0;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #617b9e;
+            font-size: 11px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Logo -->
+
+        <div class="logo">%</div>
+
+        <h1>Percentage Calculator</h1>
+
+        <p>Calculate your percentage instantly</p>
+
+        <!-- Input fields -->
+
+        <input
+            type="number"
+            id="num1"
+            placeholder="Enter first number"
+            step="any"
+        >
+
+        <input
+            type="number"
+            id="num2"
+            placeholder="Enter second number"
+            step="any"
+        >
+
+        <!-- Buttons -->
+
+        <button onclick="calculate()">
+            Calculate Percentage
+        </button>
+
+        <button class="reset" onclick="reset()">
+            Reset
+        </button>
+
+        <!-- Result -->
+
+        <div class="result-box">
+
+            <h2 id="result">0.00%</h2>
+
+            <p class="formula">
+                (Number 1 / Number 2) × 100
+            </p>
+
+        </div>
+
+        <div class="footer">
+            PERCENTAGE CALCULATOR
+        </div>
+
+    </div>
+
+    <script>
+
+        function calculate() {
+
+            let input1 = document.getElementById("num1").value;
+            let input2 = document.getElementById("num2").value;
+
+            let result = document.getElementById("result");
+
+            if (input1 === "" || input2 === "") {
+
+                result.innerHTML = "Enter both numbers";
+                return;
+
+            }
+
+            let num1 = Number(input1);
+            let num2 = Number(input2);
+
+            if (
+                !Number.isFinite(num1) ||
+                !Number.isFinite(num2) ||
+                num1 < 0 ||
+                num2 <= 0
+            ) {
+
+                result.innerHTML = "Invalid numbers";
+                return;
+
+            }
+
+            let percentage = (num1 / num2) * 100;
+
+            result.innerHTML =
+                percentage.toFixed(2) + "%";
+
+        }
+
+        function reset() {
+
+            document.getElementById("num1").value = "";
+
+            document.getElementById("num2").value = "";
+
+            document.getElementById("result").innerHTML =
+                "0.00%";
+
+        }
+
+    </script>
+
+</body>
+</html>
